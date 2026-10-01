@@ -9,6 +9,7 @@ import logging
 _logger = logging.getLogger(__name__)
 
 from odoo.addons.l10n_cl_fe.models.bigint import BigInt
+from odoo.addons.l10n_cl_fe.tools.sii_text import sii_sanitize_record_payload
 from six import string_types
 try:
     from facturacion_electronica import facturacion_electronica as fe
@@ -663,8 +664,6 @@ class StockPicking(models.Model):
         Transporte = {}
         if self.patente:
             Transporte['Patente'] = self.patente[:8]
-        elif self.vehicle:
-            Transporte['Patente'] = self.patente or ''
         if self.transport_type in ['2', '3'] and self.chofer_nombre:
             if not self.chofer_nombre:
                 raise UserError("Debe llenar los datos del chofer")
@@ -852,6 +851,9 @@ class StockPicking(models.Model):
             "firma_electronica": signature_id.parametros_firma(),
         }
 
+    def _sii_sanitize_payload(self, datos):
+        return sii_sanitize_record_payload(self, datos, self.company_id)
+
     def _timbrar(self, n_atencion=None):
         folio = self.get_folio()
         datos = self._get_datos_empresa(self.company_id)
@@ -862,7 +864,7 @@ class StockPicking(models.Model):
             'documentos': [self._dte(n_atencion)]
             },
         ]
-        result = fe.timbrar(datos)
+        result = fe.timbrar(self._sii_sanitize_payload(datos))
         if not result:
             raise UserError('Error al timbrar: la librería no retornó resultado.')
         if result[0].get('error'):
