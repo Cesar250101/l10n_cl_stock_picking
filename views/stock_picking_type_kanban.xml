@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_picking_type_kanban_by_warehouse" model="ir.ui.view">
+        <field name="name">stock.picking.type.kanban.by.warehouse</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock.stock_picking_type_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="default_group_by">warehouse_id</attribute>
+                <attribute name="class" add="o_warehouse_picking_dashboard" separator=" "/>
+                <attribute name="records_draggable">false</attribute>
+                <attribute name="groups_draggable">false</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

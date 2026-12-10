@@ -24,6 +24,7 @@
     'data': [
         'security/ir.model.access.csv',
         'views/stock_picking.xml',
+        'views/stock_picking_type_kanban.xml',
         'views/stock_warehouse.xml',
         'views/layout.xml',
         'views/libro_guias.xml',
@@ -31,5 +32,10 @@
         'wizard/masive_send_dte.xml',
     ],
     'version': '0.26.4',
+    'assets': {
+        'web.assets_backend': [
+            'l10n_cl_stock_picking/static/src/scss/warehouse_picking_dashboard.scss',
+        ],
+    },
     'application': True,
 }
